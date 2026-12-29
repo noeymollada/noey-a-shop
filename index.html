@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Noey A Shop | รีวิวจากลูกค้าจริง</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Prompt', sans-serif; }
+    body {
+      background: linear-gradient(135deg, #fff5f8 0%, #f3f7ff 100%);
+      color: #2d2d2d;
+      min-height: 100vh;
+      padding: 20px 16px 40px;
+    }
+    .container { max-width: 520px; margin: 0 auto; }
+    .card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 24px 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+      margin-bottom: 18px;
+    }
+    .header { text-align: center; }
+    .badge {
+      display: inline-block;
+      background: #e8f8ef;
+      color: #16a34a;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 { font-size: 24px; color: #1f2937; margin-bottom: 6px; }
+    .subtitle { font-size: 14px; color: #6b7280; margin-bottom: 16px; }
+    .line-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      background: #06c755;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      padding: 13px 20px;
+      border-radius: 14px;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .line-btn:active { transform: scale(0.98); opacity: 0.9; }
+
+    .stats {
+      display: flex;
+      justify-content: space-around;
+      text-align: center;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid #f1f5f9;
+    }
+    .stat-num { font-size: 20px; font-weight: 700; color: #111827; }
+    .stat-label { font-size: 12px; color: #6b7280; }
+
+    h2 { font-size: 18px; margin-bottom: 14px; color: #1f2937; }
+    label { display: block; font-size: 13px; font-weight: 500; color: #374151; margin-bottom: 6px; }
+    input, textarea {
+      width: 100%;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 14px;
+      margin-bottom: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input:focus, textarea:focus { border-color: #ec4899; }
+    textarea { resize: vertical; min-height: 85px; }
+
+    .stars-input { display: flex; gap: 6px; margin-bottom: 14px; font-size: 28px; cursor: pointer; }
+    .star { color: #d1d5db; transition: transform 0.1s, color 0.15s; user-select: none; }
+    .star.active { color: #f59e0b; }
+
+    .submit-btn {
+      width: 100%;
+      background: #ec4899;
+      color: #ffffff;
+      border: none;
+      border-radius: 14px;
+      padding: 13px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .submit-btn:hover { background: #db2777; }
+    .submit-btn:disabled { background: #f9a8d4; cursor: not-allowed; }
+
+    .status-msg { font-size: 13px; text-align: center; margin-top: 10px; min-height: 18px; }
+    .status-msg.success { color: #16a34a; }
+    .status-msg.error { color: #dc2626; }
+
+    .review-item {
+      border-bottom: 1px solid #f1f5f9;
+      padding: 14px 0;
+    }
+    .review-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .review-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+    .reviewer-name { font-weight: 600; font-size: 14px; color: #111827; }
+    .review-date { font-size: 11px; color: #9ca3af; }
+    .review-stars { color: #f59e0b; font-size: 14px; margin-bottom: 6px; }
+    .review-text { font-size: 14px; color: #374151; line-height: 1.5; white-space: pre-wrap; word-break: break-word; }
+    .empty-state { text-align: center; color: #9ca3af; font-size: 14px; padding: 20px 0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card header">
+      <span class="badge">✓ ร้านมีรีวิวจริง เช็กเครดิตได้</span>
+      <h1>Noey A Shop</h1>
+      <p class="subtitle">รวมรีวิวจากลูกค้าที่ซื้อจริง ส่งจริง มั่นใจได้ 100%</p>
+      <a class="line-btn" href="https://lin.ee/vNKHe3K" target="_blank" rel="noopener">
+        💬 สั่งซื้อ / ติดต่อร้านทาง LINE
+      </a>
+      <div class="stats">
+        <div>
+          <div class="stat-num" id="avgRating">-</div>
+          <div class="stat-label">คะแนนเฉลี่ย</div>
+        </div>
+        <div>
+          <div class="stat-num" id="totalReviews">0</div>
+          <div class="stat-label">จำนวนรีวิวทั้งหมด</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>เขียนรีวิวให้ร้าน</h2>
+      <form id="reviewForm">
+        <label>ให้คะแนนความประทับใจ</label>
+        <div class="stars-input" id="starContainer">
+          <span class="star active" data-value="1">★</span>
+          <span class="star active" data-value="2">★</span>
+          <span class="star active" data-value="3">★</span>
+          <span class="star active" data-value="4">★</span>
+          <span class="star active" data-value="5">★</span>
+        </div>
+
+        <label for="nameInput">ชื่อเล่น / ชื่อผู้รีวิว</label>
+        <input type="text" id="nameInput" placeholder="เช่น น้องมายด์, คุณเอ" maxlength="40" required />
+
+        <label for="commentInput">ข้อความรีวิว</label>
+        <textarea id="commentInput" placeholder="ได้รับของแล้วเป็นยังไงบ้างคะ พิมพ์บอกได้เลยน้า" maxlength="400" required></textarea>
+
+        <button type="submit" class="submit-btn" id="submitBtn">ส่งรีวิว</button>
+        <div class="status-msg" id="statusMsg"></div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>รีวิวจากลูกค้าจริง</h2>
+      <div id="reviewsList">
+        <div class="empty-state">กำลังโหลดรีวิว...</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DB_URL = "https://noey-a-shop-default-rtdb.asia-southeast1.firebasedatabase.app/reviews.json";
+
+    let selectedRating = 5;
+    const stars = document.querySelectorAll('#starContainer .star');
+    const reviewForm = document.getElementById('reviewForm');
+    const nameInput = document.getElementById('nameInput');
+    const commentInput = document.getElementById('commentInput');
+    const submitBtn = document.getElementById('submitBtn');
+    const statusMsg = document.getElementById('statusMsg');
+    const reviewsList = document.getElementById('reviewsList');
+    const avgRatingEl = document.getElementById('avgRating');
+    const totalReviewsEl = document.getElementById('totalReviews');
+
+    stars.forEach(star => {
+      star.addEventListener('click', () => {
+        selectedRating = Number(star.dataset.value);
+        updateStarsUI(selectedRating);
+      });
+    });
+
+    function updateStarsUI(rating) {
+      stars.forEach(s => {
+        s.classList.toggle('active', Number(s.dataset.value) <= rating);
+      });
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    async function loadReviews() {
+      try {
+        const res = await fetch(DB_URL);
+        if (!res.ok) throw new Error('โหลดข้อมูลไม่สำเร็จ');
+        const data = await res.json();
+
+        if (!data) {
+          reviewsList.innerHTML = '<div class="empty-state">ยังไม่มีรีวิว มารีวิวเป็นคนแรกได้เลยนะคะ</div>';
+          avgRatingEl.textContent = '-';
+          totalReviewsEl.textContent = '0';
+          return;
+        }
+
+        const reviews = Object.values(data).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+        totalReviewsEl.textContent = reviews.length;
+
+        const sum = reviews.reduce((acc, r) => acc + (Number(r.rating) || 0), 0);
+        const avg = (sum / reviews.length).toFixed(1);
+        avgRatingEl.textContent = avg + ' ★';
+
+        reviewsList.innerHTML = reviews.map(r => {
+          const ratingNum = Math.min(5, Math.max(1, Number(r.rating) || 5));
+          const starText = '★'.repeat(ratingNum) + '☆'.repeat(5 - ratingNum);
+          const dateStr = r.timestamp
+            ? new Date(r.timestamp).toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: '2-digit' })
+            : '';
+
+          return `
+            <div class="review-item">
+              <div class="review-top">
+                <span class="reviewer-name">${escapeHTML(r.name || 'ลูกค้า')}</span>
+                <span class="review-date">${escapeHTML(dateStr)}</span>
+              </div>
+              <div class="review-stars">${starText}</div>
+              <div class="review-text">${escapeHTML(r.comment || '')}</div>
+            </div>
+          `;
+        }).join('');
+      } catch (err) {
+        reviewsList.innerHTML = '<div class="empty-state">ไม่สามารถโหลดรีวิวได้ในขณะนี้ ลองรีเฟรชใหม่อีกครั้งนะคะ</div>';
+      }
+    }
+
+    reviewForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = nameInput.value.trim();
+      const comment = commentInput.value.trim();
+      if (!name || !comment) return;
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'กำลังส่งรีวิว...';
+      statusMsg.textContent = '';
+      statusMsg.className = 'status-msg';
+
+      const newReview = {
+        name,
+        comment,
+        rating: selectedRating,
+        timestamp: Date.now()
+      };
+
+      try {
+        const res = await fetch(DB_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(newReview)
+        });
+        if (!res.ok) throw new Error('ส่งไม่สำเร็จ');
+
+        reviewForm.reset();
+        selectedRating = 5;
+        updateStarsUI(5);
+        statusMsg.textContent = 'ขอบคุณสำหรับรีวิวค่ะ! ข้อมูลถูกบันทึกเรียบร้อยแล้ว';
+        statusMsg.className = 'status-msg success';
+        await loadReviews();
+      } catch (err) {
+        statusMsg.textContent = 'เกิดข้อผิดพลาดในการส่งรีวิว กรุณาลองใหม่อีกครั้ง';
+        statusMsg.className = 'status-msg error';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'ส่งรีวิว';
+      }
+    });
+
+    loadReviews();
+  </script>
+</body>
+</html>
